@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #fff;
+        padding: 20px;
+    }
+    h1 {
+        text-align: center;
+        color: #2dffb3;
+    }
+    input, button {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+        font-size: 1rem;
+    }
+    button {
+        background: #2dffb3;
+        color: #000;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #00fff7;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+    li {
+        padding: 10px;
+        margin-bottom: 5px;
+        background: #222;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+</style>
+</head>
+<body>
+
+<h1>Student Management Dashboard</h1>
+
+<!-- Add Student -->
+<input type="text" id="addStudent" placeholder="Add new student">
+<button onclick="addStudent()">Add Student</button>
+
+<!-- Add First Student -->
+<input type="text" id="addFirst" placeholder="Add student at start">
+<button onclick="addFirstStudent()">Add First</button>
+
+<!-- Remove First / Last -->
+<button onclick="removeFirst()">Remove First</button>
+<button onclick="removeLast()">Remove Last</button>
+
+<!-- Slice / Splice -->
+<button onclick="sliceStudents()">Slice Students (console)</button>
+<button onclick="spliceStudents()">Splice Student (Replace)</button>
+
+<!-- Search & Remove -->
+<input type="text" id="searchStudent" placeholder="Search student">
+<button onclick="searchStudent()">Search</button>
+<input type="text" id="removeStudent" placeholder="Remove student by name">
+<button onclick="removeStudentByName()">Remove</button>
+
+<h2>Students List:</h2>
+<ul id="studentList"></ul>
+
+<script>
+    // =========================
+    // Array & Initial Students (from first picture)
+    // =========================
+    let students = ["Adil", "Ali", "Hamza", "Taha", "Aqib"];
+    const studentList = document.getElementById("studentList");
+
+    // =========================
+    // Display Students (loop)
+    // =========================
+    function displayStudents() {
+        studentList.innerHTML = "";
+        for (let i = 0; i < students.length; i++) {
+            let li = document.createElement("li");
+            li.textContent = students[i];
+
+            // Remove individual button
+            let removeBtn = document.createElement("button");
+            removeBtn.textContent = "Remove";
+            removeBtn.onclick = function() {
+                students.splice(i,1);
+                displayStudents();
+            };
+
+            li.appendChild(removeBtn);
+            studentList.appendChild(li);
+        }
+        console.log("Current Students Array:", students);
+    }
+
+    displayStudents();
+
+    // =========================
+    // Array Methods
+    // =========================
+
+    // push
+    function addStudent() {
+        let name = document.getElementById("addStudent").value;
+        if(name) {
+            students.push(name);
+            displayStudents();
+            document.getElementById("addStudent").value = "";
+        }
+    }
+
+    // unshift
+    function addFirstStudent() {
+        let name = document.getElementById("addFirst").value;
+        if(name) {
+            students.unshift(name);
+            displayStudents();
+            document.getElementById("addFirst").value = "";
+        }
+    }
+
+    // shift
+    function removeFirst() {
+        students.shift();
+        displayStudents();
+    }
+
+    // pop
+    function removeLast() {
+        students.pop();
+        displayStudents();
+    }
+
+    // slice
+    function sliceStudents() {
+        let sliced = students.slice(1, 4);
+        console.log("Slice (index 1-3):", sliced);
+        alert("Check console for slice result!");
+    }
+
+    // splice
+    function spliceStudents() {
+        students.splice(2, 1, "Zain");
+        displayStudents();
+        console.log("After Splice:", students);
+    }
+
+    // search
+    function searchStudent() {
+        let name = document.getElementById("searchStudent").value;
+        if(students.includes(name)) {
+            alert(name + " found in the list!");
+        } else {
+            alert(name + " not found!");
+        }
+        document.getElementById("searchStudent").value = "";
+    }
+
+    // remove by name
+    function removeStudentByName() {
+        let name = document.getElementById("removeStudent").value;
+        let index = students.indexOf(name);
+        if(index !== -1) {
+            students.splice(index, 1);
+            displayStudents();
+            alert(name + " removed!");
+        } else {
+            alert(name + " not found!");
+        }
+        document.getElementById("removeStudent").value = "";
+    }
+</script>
+
+</body>
+</html>
